@@ -1,6 +1,6 @@
 # k-sim-debug
 
-K1519 · 碰撞调试绘制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1519 · 碰撞调试绘制 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 碰撞调试线框生成器，统计 AABB(12 条边)、球环与射线调试线段总数并受限于帧线段预算上限。
 
@@ -11,7 +11,7 @@ K1519 · 碰撞调试绘制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sim_debug;`：
 
 ```sh
-k add kense-labs/k-sim-debug --version "^0.1.0"
+k add kense-labs/k-sim-debug --version "^0.1.1"
 k lock
 k audit
 ```
