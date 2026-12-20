@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 碰撞调试线框生成器，统计 AABB(12 条边)、球环与射线调试线段总数并受限于帧线段预算上限。",
+  "domain": "AABB 数、球体数、射线数与线段预算共 24 组调试绘制验证。",
+  "mutant": [
+    "    if total_lines > req.line_budget {",
+    "    if total_lines > req.line_budget + 50 {"
+  ]
+}
