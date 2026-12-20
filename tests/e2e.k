@@ -10,5 +10,12 @@ fn main() {
     let e = sim_debug::draw_bounds(over);
     assert(!e.ok && e.rc == 2);
     assert(sim_debug::debug_diagnostic(e.rc) == "debug_line_budget_exceeded");
+    assert(sim_debug::debug_diagnostic(0) == "ok");
+    assert(sim_debug::debug_diagnostic(1) == "negative_primitive_count");
+    assert(sim_debug::debug_diagnostic(2) == "debug_line_budget_exceeded");
+    assert(sim_debug::debug_diagnostic(99) == "unknown_error");
+    var cov_s_1 = sim_debug::DebugDrawSpec { boxes: -1, spheres: 1, rays: 4, line_budget: 64 };
+    let cov_r_1 = sim_debug::draw_bounds(cov_s_1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
