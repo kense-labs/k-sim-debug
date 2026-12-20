@@ -1,7 +1,7 @@
 namespace sim_debug;
 
 import std;
-import .internal.core;
+import .internal.sim_debug_core;
 
 struct DebugDrawSpec {
     boxes:       i64 = 2,
@@ -27,7 +27,7 @@ fn draw_bounds(req: DebugDrawSpec&) -> DebugDrawStats {
     if req.boxes < 0 || req.spheres < 0 || req.rays < 0 || req.line_budget <= 0 {
         return DebugDrawStats { ok: false, rc: 1, .. };
     }
-    let total_lines = core::count_debug_lines(req.boxes, req.spheres, req.rays);
+    let total_lines = sim_debug_core::count_debug_lines(req.boxes, req.spheres, req.rays);
     if total_lines > req.line_budget {
         return DebugDrawStats { ok: false, rc: 2, .. };
     }

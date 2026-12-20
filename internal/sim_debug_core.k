@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_debug_core;
 
 import std;
 
