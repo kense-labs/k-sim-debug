@@ -16,14 +16,14 @@ struct DebugDrawStats {
     emitted_lines: i64  = 0,
 }
 
-fn debug_diagnostic(rc: i64) -> const u8[:] {
+inline fn debug_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_primitive_count"; }
     if rc == 2 { return "debug_line_budget_exceeded"; }
     return "unknown_error";
 }
 
-fn draw_bounds(req: DebugDrawSpec&) -> DebugDrawStats {
+inline fn draw_bounds(req: DebugDrawSpec&) -> DebugDrawStats {
     if req.boxes < 0 || req.spheres < 0 || req.rays < 0 || req.line_budget <= 0 {
         return DebugDrawStats { ok: false, rc: 1, .. };
     }
